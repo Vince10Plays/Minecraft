@@ -1,3 +1,0 @@
-const http=require('http'),fs=require('fs'),path=require('path');
-const root=__dirname,mime={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
-http.createServer((req,res)=>{let u=new URL(req.url,'http://localhost').pathname;let file=path.join(root,u==='/'?'index.html':u.slice(1));if(!file.startsWith(root)||!fs.existsSync(file)){res.writeHead(404);return res.end('Not found')}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res)}).listen(process.env.PORT||3002,'0.0.0.0',()=>console.log('MineWorld running on '+(process.env.PORT||3002)));
